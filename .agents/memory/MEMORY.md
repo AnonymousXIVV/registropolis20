@@ -1,0 +1,1 @@
+- [React hooks Temporal Dead Zone](hooks-tdz.md) — useCallback deps evaluated at call time; referencing a const hook declared later causes TDZ ReferenceError on every render.

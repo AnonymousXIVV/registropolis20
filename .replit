@@ -1,0 +1,69 @@
+modules = ["nodejs-20", "web", "bash"]
+[agent]
+expertMode = true
+stack = "BEST_EFFORT_FALLBACK"
+
+[nix]
+channel = "stable-25_05"
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Start application"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Backend API"
+
+[[workflows.workflow]]
+name = "Start application"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd registropolis-main && npm run dev"
+waitForPort = 5000
+
+[[workflows.workflow]]
+name = "Backend API"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "node_modules/.bin/tsx backend/server.ts"
+waitForPort = 3001
+
+[[ports]]
+localPort = 3001
+externalPort = 3001
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[deployment]
+deploymentTarget = "static"
+build = ["bash", "-c", "cd registropolis-main && npm run build"]
+publicDir = "registropolis-main/dist"
+
+[userenv]
+
+[userenv.shared]
+JWT_SECRET = "a08d3f2fdefa68aacbb297ce1106024652c5b997ac03db16b53638c28a955ad0"
+TWILIO_ACCOUNT_SID = "AC66ec7a8309b04c123b77c80f36b0e1cd"
+TWILIO_AUTH_TOKEN = "0b8adc683077ef601f1dac206ebf2af6"
+TWILIO_VERIFY_SERVICE_SID = "VA2c09a6f38955d9d11fb5717bee11a9d4"
+REDIS_URL = "rediss://default:gQAAAAAAAjPeAAIgcDJjOWRiZGUzN2Y0ZmE0N2NlOTYyMmY4Zjc0Nzc4OTljYg@hip-catfish-144350.upstash.io:6379"

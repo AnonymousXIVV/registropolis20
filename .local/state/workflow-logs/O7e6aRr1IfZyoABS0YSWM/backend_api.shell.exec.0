@@ -1,0 +1,2 @@
+[MongoDB] host: cluster0.6shrdkk.mongodb.net, user: codexdynamix_db_user, pass length: 17, pass starts: %, pass ends: E
+Failed to start server: bad auth : authentication failed

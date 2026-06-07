@@ -1,0 +1,6 @@
+Twilio client initialized
+Connected to MongoDB
+Socket.IO connected to Redis adapter
+Buzzer backend running on port 3001
+Twilio: ready
+Redis: configured
